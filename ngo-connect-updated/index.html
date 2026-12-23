@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Connect | Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand-mark">&lt;/&gt;</div><p class="login-kicker">COMPUTER SCIENCE &amp; ENGINEERING</p>
+      <h1>NGO Connect</h1><p class="login-subtitle">Management Portal</p>
+      <label for="loginEmail">Email address</label><input id="loginEmail" name="email" type="email" placeholder="admin@ngoconnect.org" autocomplete="username" required>
+      <label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+      <p class="login-error" id="loginError" role="alert"></p><button class="login-submit" type="submit">Sign in</button>
+      <div class="demo-credentials"><b>Demo login</b><br>Email: admin@ngoconnect.org<br>Password: admin123</div>
+    </form>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">&lt;/&gt;</div>
+        <div><h2>NGO Connect</h2><small>Management Portal</small></div>
+      </div>
+      <div class="nav-label">MAIN MENU</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="donations"><span>♡</span> Donations</button>
+        <button class="nav-link" data-page="inventory"><span>▤</span> Inventory</button>
+        <button class="nav-link" data-page="volunteers"><span>♙</span> Volunteers</button>
+        <button class="nav-link" data-page="finance"><span>₹</span> Financial Management</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Transparency Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-card"><div class="avatar">A</div><div><b>Administrator</b><small>NGO Admin</small></div></div>
+        <button class="logout-btn" id="logoutBtn">↪ Log out</button><button class="reset-demo-btn" id="clearDataBtn">↻ Reset demo data</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+          <div><p class="eyebrow">WELCOME BACK</p><h1 id="pageTitle">Dashboard</h1></div>
+        </div>
+        <div class="topbar-right"><span class="status-dot"></span><span>System overview</span><div class="top-avatar">A</div></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-banner">
+            <div><p class="banner-kicker">CSE-INSPIRED MANAGEMENT DASHBOARD</p><h2>Good things happen when we work together.</h2><p>A modern, technology-inspired workspace to manage donations, resources and community activities.</p></div>
+            <div class="banner-icon">🤝</div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total Donations</span><span class="stat-icon green">♡</span></div><h2 id="statDonations">₹0</h2><small>Recorded contributions</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Inventory Items</span><span class="stat-icon orange">▤</span></div><h2 id="statInventory">0</h2><small>Items currently listed</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Active Volunteers</span><span class="stat-icon purple">♙</span></div><h2 id="statVolunteers">0</h2><small>Registered volunteers</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Available Balance</span><span class="stat-icon blue">₹</span></div><h2 id="statBalance">₹0</h2><small>Income minus expenses</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Recent Donations</h3><p>Latest recorded contributions</p></div><button class="text-btn" data-go="donations">View all →</button></div>
+              <div class="table-wrap"><table><thead><tr><th>Donor</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentDonations"></tbody></table></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Inventory Snapshot</h3><p>Current stock overview</p></div><button class="text-btn" data-go="inventory">View all →</button></div>
+              <div id="inventorySnapshot" class="snapshot-list"></div>
+            </article>
+          </div>
+          <article class="panel impact-panel"><div><h3>Transparency matters</h3><p>Keep accurate records of every donation and expense. Use the reports section to review the NGO's financial activity.</p></div><button class="primary-btn" data-go="reports">View transparency report</button></article>
+        </section>
+
+        <section class="page" id="page-donations">
+          <div class="section-intro"><div><h2>Donation Management</h2><p>Record and track money and in-kind contributions.</p></div><button class="primary-btn" data-open="donationModal">＋ Add Donation</button></div>
+          <div class="mini-stats"><div class="mini-stat"><small>Total donations</small><b id="donationCount">0</b></div><div class="mini-stat"><small>Total amount</small><b id="donationTotal">₹0</b></div><div class="mini-stat"><small>Latest donation</small><b id="latestDonation">—</b></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Donation records</h3><p>Search and review donor contributions</p></div><input class="search-input" id="donationSearch" placeholder="Search donor..."></div>
+            <div class="table-wrap"><table><thead><tr><th>Donor name</th><th>Donation type</th><th>Date</th><th>Amount / Value</th><th>Purpose</th><th>Actions</th></tr></thead><tbody id="donationsTable"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-inventory">
+          <div class="section-intro"><div><h2>Inventory Management</h2><p>Manage donated goods and available resources.</p></div><button class="primary-btn" data-open="inventoryModal">＋ Add Item</button></div>
+          <div class="mini-stats"><div class="mini-stat"><small>Unique items</small><b id="inventoryCount">0</b></div><div class="mini-stat"><small>Total quantity</small><b id="inventoryQuantity">0</b></div><div class="mini-stat"><small>Low-stock items</small><b id="lowStockCount">0</b></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Inventory records</h3><p>Track item quantities and categories</p></div><input class="search-input" id="inventorySearch" placeholder="Search item..."></div>
+            <div class="table-wrap"><table><thead><tr><th>Item name</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Last updated</th><th>Stock status</th><th>Actions</th></tr></thead><tbody id="inventoryTable"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-volunteers">
+          <div class="section-intro"><div><h2>Volunteer Management</h2><p>Maintain volunteer details and participation status.</p></div><button class="primary-btn" data-open="volunteerModal">＋ Add Volunteer</button></div>
+          <div class="mini-stats"><div class="mini-stat"><small>Total volunteers</small><b id="volunteerCount">0</b></div><div class="mini-stat"><small>Active volunteers</small><b id="activeVolunteerCount">0</b></div><div class="mini-stat"><small>Assigned tasks</small><b id="taskCount">0</b></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Volunteer directory</h3><p>Contact details, skills and assignments</p></div><input class="search-input" id="volunteerSearch" placeholder="Search volunteer..."></div>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Skills</th><th>Task</th><th>Status</th><th>Actions</th></tr></thead><tbody id="volunteersTable"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-finance">
+          <div class="section-intro"><div><h2>Financial Management</h2><p>Record income and expenses for clear financial tracking.</p></div><button class="primary-btn" data-open="transactionModal">＋ Add Transaction</button></div>
+          <div class="finance-cards"><div class="finance-card income"><small>Total income</small><h2 id="financeIncome">₹0</h2><span>Money received</span></div><div class="finance-card expense"><small>Total expenses</small><h2 id="financeExpense">₹0</h2><span>Money spent</span></div><div class="finance-card balance"><small>Available balance</small><h2 id="financeBalance">₹0</h2><span>Income − expenses</span></div></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Transaction history</h3><p>Every recorded inflow and outflow</p></div><input class="search-input" id="financeSearch" placeholder="Search transaction..."></div>
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Category</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="financeTable"></tbody></table></div>
+          </article>
+          <p class="notice">For real financial accountability, retain receipts, approvals and bank/payment references. This demo does not verify transactions with a bank.</p>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="section-intro"><div><h2>Transparency Reports</h2><p>A summary of donations, spending and available resources.</p></div><button class="primary-btn" id="printReportBtn">⇩ Print / Save PDF</button></div>
+          <div class="report-heading"><div class="report-logo">&lt;/&gt;</div><div><h2>NGO Connect</h2><p>Financial & Resource Transparency Summary</p></div><span class="report-date" id="reportDate"></span></div>
+          <div class="finance-cards"><div class="finance-card income"><small>Total donations / income</small><h2 id="reportIncome">₹0</h2></div><div class="finance-card expense"><small>Total expenses</small><h2 id="reportExpense">₹0</h2></div><div class="finance-card balance"><small>Remaining balance</small><h2 id="reportBalance">₹0</h2></div></div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-heading"><div><h3>Donation breakdown</h3><p>By contribution type</p></div></div><div id="donationBreakdown" class="breakdown"></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Resource summary</h3><p>Current inventory</p></div></div><div id="resourceBreakdown" class="breakdown"></div></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h3>Recent financial transactions</h3><p>Latest income and expenses</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody id="reportTransactions"></tbody></table></div></article>
+          <p class="notice">This report is generated from records entered in this browser. It is not an audited financial statement.</p>
+        </section>
+      </div>
+      <footer class="footer">NGO Connect · CSE Technology Theme <span>Demo frontend</span></footer>
+    </main>
+  </div>
+
+  <!-- Donation modal -->
+  <div class="modal-backdrop" id="donationModal"><form class="modal" data-form="donation"><div class="modal-head"><div><h2>Add Donation</h2><p>Enter the contribution details.</p></div><button type="button" class="close-btn" data-close>×</button></div>
+    <label>Donor name<input name="name" required placeholder="Enter donor name"></label>
+    <div class="form-row"><label>Donation type<select name="type"><option>Money</option><option>Food</option><option>Clothes</option><option>Books</option><option>Other goods</option></select></label><label>Date<input type="date" name="date" required></label></div>
+    <div class="form-row"><label>Amount / estimated value (₹)<input type="number" name="amount" min="0" step="0.01" required placeholder="0"></label><label>Purpose<input name="purpose" placeholder="Education, food, etc."></label></div>
+    <label>Notes<input name="notes" placeholder="Optional notes"></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn">Save Donation</button></div>
+  </form></div>
+
+  <!-- Inventory modal -->
+  <div class="modal-backdrop" id="inventoryModal"><form class="modal" data-form="inventory"><div class="modal-head"><div><h2>Add Inventory Item</h2><p>Record donated or purchased resources.</p></div><button type="button" class="close-btn" data-close>×</button></div>
+    <label>Item name<input name="name" required placeholder="e.g. Rice bags"></label><div class="form-row"><label>Category<select name="category"><option>Food</option><option>Clothing</option><option>Education</option><option>Medical</option><option>Other</option></select></label><label>Quantity<input name="quantity" type="number" min="0" required></label></div>
+    <div class="form-row"><label>Unit<input name="unit" required placeholder="kg, pieces, boxes"></label><label>Low-stock threshold<input name="threshold" type="number" min="0" value="5"></label></div>
+    <div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn">Save Item</button></div>
+  </form></div>
+
+  <!-- Volunteer modal -->
+  <div class="modal-backdrop" id="volunteerModal"><form class="modal" data-form="volunteer"><div class="modal-head"><div><h2>Add Volunteer</h2><p>Register a volunteer and their assigned task.</p></div><button type="button" class="close-btn" data-close>×</button></div>
+    <label>Full name<input name="name" required placeholder="Volunteer name"></label><div class="form-row"><label>Phone<input name="phone" required placeholder="Phone number"></label><label>Email<input name="email" type="email" placeholder="Email address"></label></div>
+    <label>Skills<input name="skills" placeholder="Teaching, medical, driving..."></label><label>Assigned task<input name="task" placeholder="e.g. Food distribution"></label>
+    <label>Status<select name="status"><option>Active</option><option>Inactive</option></select></label>
+    <div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn">Save Volunteer</button></div>
+  </form></div>
+
+  <!-- Transaction modal -->
+  <div class="modal-backdrop" id="transactionModal"><form class="modal" data-form="transaction"><div class="modal-head"><div><h2>Add Transaction</h2><p>Record money received or spent.</p></div><button type="button" class="close-btn" data-close>×</button></div>
+    <div class="form-row"><label>Transaction type<select name="type"><option>Income</option><option>Expense</option></select></label><label>Date<input name="date" type="date" required></label></div>
+    <label>Description<input name="description" required placeholder="e.g. School supplies purchase"></label><div class="form-row"><label>Category<select name="category"><option>Donation</option><option>Food</option><option>Education</option><option>Medical</option><option>Transport</option><option>Utilities</option><option>Other</option></select></label><label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required></label></div>
+    <label>Reference / receipt number<input name="reference" placeholder="Optional reference"></label>
+    <div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn">Save Transaction</button></div>
+  </form></div>
+  <!-- Lowest amount popup -->
+  <div class="modal-backdrop" id="lowestAmountModal">
+    <section class="modal lowest-amount-modal" role="dialog" aria-modal="true" aria-labelledby="lowestAmountTitle">
+      <div class="modal-head">
+        <div><h2 id="lowestAmountTitle">Lowest Amount</h2><p>Smallest amount recorded in this section.</p></div>
+        <button type="button" class="close-btn" data-close aria-label="Close">×</button>
+      </div>
+      <div class="lowest-amount-value" id="lowestAmountValue">₹0</div>
+      <p class="lowest-amount-detail" id="lowestAmountDetail"></p>
+      <div class="modal-actions"><button type="button" class="primary-btn" data-close>Okay</button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
